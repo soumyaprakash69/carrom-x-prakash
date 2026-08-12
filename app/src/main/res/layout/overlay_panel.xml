@@ -7,7 +7,7 @@
     android:background="#DD0A0A0F"
     android:elevation="8dp">
 
-    <!-- Header: drag handle + title + collapse + close -->
+    <!-- Header -->
     <LinearLayout
         android:id="@+id/header_bar"
         android:layout_width="match_parent"
@@ -24,31 +24,29 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="⊞ CARROM TRAINER"
+            android:text="⊞ CARROM TRAINER PRO"
             android:textColor="#00E5FF"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/btn_collapse"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:src="@android:drawable/arrow_up_float"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Collapse"
-            android:scaleType="centerInside" />
+            android:contentDescription="Collapse" />
 
         <ImageButton
             android:id="@+id/btn_close"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Close"
-            android:scaleType="centerInside" />
+            android:contentDescription="Close" />
     </LinearLayout>
 
-    <!-- Collapsible body -->
+    <!-- Body -->
     <LinearLayout
         android:id="@+id/panel_body"
         android:layout_width="match_parent"
@@ -56,12 +54,25 @@
         android:orientation="vertical"
         android:padding="8dp">
 
-        <!-- Mini carrom board -->
+        <!-- Mini board -->
         <com.carromtrainer.CarromBoardView
             android:id="@+id/board_view"
             android:layout_width="match_parent"
-            android:layout_height="280dp"
-            android:layout_marginBottom="6dp" />
+            android:layout_height="260dp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- AI Recommendation -->
+        <TextView
+            android:id="@+id/txt_ai_recommendation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#00E5FF"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:paddingTop="2dp"
+            android:paddingBottom="4dp"
+            android:background="#1C1C2E" />
 
         <!-- Shot info -->
         <TextView
@@ -70,12 +81,12 @@
             android:layout_height="wrap_content"
             android:text="Place striker, then target"
             android:textColor="#F0F0F5"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:gravity="center"
             android:paddingTop="4dp"
             android:paddingBottom="4dp" />
 
-        <!-- Shot navigation -->
+        <!-- Shot nav -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -84,19 +95,19 @@
 
             <ImageButton
                 android:id="@+id/btn_prev_shot"
-                android:layout_width="40dp"
-                android:layout_height="36dp"
+                android:layout_width="36dp"
+                android:layout_height="32dp"
                 android:src="@android:drawable/ic_media_previous"
                 android:background="?android:attr/selectableItemBackground"
-                android:contentDescription="Previous shot" />
+                android:contentDescription="Previous" />
 
             <Button
                 android:id="@+id/btn_clear"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="32dp"
                 android:layout_weight="1"
                 android:text="CLEAR"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 android:textColor="#8888AA"
                 android:background="#1C1C2E"
                 android:layout_marginStart="4dp"
@@ -104,11 +115,11 @@
 
             <ImageButton
                 android:id="@+id/btn_next_shot"
-                android:layout_width="40dp"
-                android:layout_height="36dp"
+                android:layout_width="36dp"
+                android:layout_height="32dp"
                 android:src="@android:drawable/ic_media_next"
                 android:background="?android:attr/selectableItemBackground"
-                android:contentDescription="Next shot" />
+                android:contentDescription="Next" />
         </LinearLayout>
 
         <!-- Divider -->
@@ -116,10 +127,52 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#1C1C2E"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="6dp" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp" />
 
-        <!-- Session tracking buttons -->
+        <!-- Advanced feature buttons row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btn_scan"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="📷 SCAN"
+                android:textSize="11sp"
+                android:textColor="#F0F0F5"
+                android:background="#1C1C2E"
+                android:layout_marginEnd="2dp" />
+
+            <Button
+                android:id="@+id/btn_voice"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="🔇 OFF"
+                android:textSize="11sp"
+                android:textColor="#F0F0F5"
+                android:background="#1C1C2E"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp" />
+
+            <Button
+                android:id="@+id/btn_drill"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="🎯 DRILL"
+                android:textSize="11sp"
+                android:textColor="#F0F0F5"
+                android:background="#1C1C2E"
+                android:layout_marginStart="2dp" />
+        </LinearLayout>
+
+        <!-- Pot / Miss -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -128,24 +181,24 @@
             <Button
                 android:id="@+id/btn_pot"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="✓ POT"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textColor="#0A0A0F"
                 android:background="#00E676"
-                android:layout_marginEnd="4dp" />
+                android:layout_marginEnd="2dp" />
 
             <Button
                 android:id="@+id/btn_miss"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="✗ MISS"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textColor="#0A0A0F"
                 android:background="#FF5252"
-                android:layout_marginStart="4dp" />
+                android:layout_marginStart="2dp" />
         </LinearLayout>
 
         <!-- Session stats -->
@@ -155,17 +208,17 @@
             android:layout_height="wrap_content"
             android:text="Shots: 0 | Pots: 0 | Acc: 0%"
             android:textColor="#8888AA"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:gravity="center"
-            android:paddingTop="6dp" />
+            android:paddingTop="4dp" />
 
-        <!-- Theme button -->
+        <!-- Theme -->
         <Button
             android:id="@+id/btn_theme"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
+            android:layout_height="28dp"
             android:text="◐ THEME"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="#8888AA"
             android:background="#14141F"
             android:layout_marginTop="4dp" />
