@@ -164,16 +164,14 @@ class MatchHistory(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
             "SELECT COUNT(*), COALESCE(SUM(total_shots),0), COALESCE(SUM(total_pots),0), COALESCE(MAX(best_streak),0), COALESCE(SUM(duration_ms),0) FROM $T_MATCHES",
             null
         )
-        val (matches, shots, pots, streak, playTime) = basicCursor.use {
-            if (it.moveToFirst()) listOf(it.getInt(0), it.getInt(1), it.getInt(2), it.getInt(3), it.getLong(4))
-            else listOf(0, 0, 0, 0, 0L)
+        var totalMatches = 0; var totalShots = 0; var totalPots = 0; var bestStreak = 0; var totalPlayTimeMs = 0L
+        basicCursor.use {
+            if (it.moveToFirst()) {
+                totalMatches = it.getInt(0); totalShots = it.getInt(1)
+                totalPots = it.getInt(2); bestStreak = it.getInt(3)
+                totalPlayTimeMs = it.getLong(4)
+            }
         }
-
-        val totalMatches = matches as Int
-        val totalShots = shots as Int
-        val totalPots = pots as Int
-        val bestStreak = streak as Int
-        val totalPlayTimeMs = playTime as Long
         val overallAccuracy = if (totalShots > 0) totalPots.toFloat() / totalShots * 100f else 0f
 
         // Last 10 matches accuracy
