@@ -11,4 +11,5 @@
     <color name="warning">#FFAB00</color>
     <color name="error">#FF5252</color>
     <color name="gold">#FFD740</color>
+    <color name="ic_launcher_background">#0A0A0F</color>
 </resources>
